@@ -1,0 +1,19 @@
+package com.medscale;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class MedscaleController {
+
+    @GetMapping("/")
+    public String inicio() {
+        return "MedScale em funcionamento!";
+    }
+
+    @GetMapping("/sobre")
+    public String sobre() {
+        return "MedScale - Gestão de plantões médicos";
+    }
+}
+
