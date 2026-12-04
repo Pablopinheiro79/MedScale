@@ -15,5 +15,12 @@ public class MedscaleController {
     public String sobre() {
         return "MedScale - Gestão de plantões médicos";
     }
+
+    @GetMapping("/status")
+    public StatusAplicacao status() {
+        return new StatusAplicacao("MedScale", true);
+    }
+
+
 }
 
