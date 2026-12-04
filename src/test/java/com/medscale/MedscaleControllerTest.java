@@ -4,7 +4,6 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.test.web.servlet.MockMvc;
-
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -22,4 +21,16 @@ class MedscaleControllerTest {
                 .andExpect(jsonPath("$.aplicacao").value("MedScale"))
                 .andExpect(jsonPath("$.online").value(true));
     }
+
+    @Test
+    void deveListarMedicos() throws Exception {
+        mockMvc.perform(get("/medicos"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].id").value(1))
+                .andExpect(jsonPath("$[0].nome").value("Ana Souza"))
+                .andExpect(jsonPath("$[0].crm").value("012345-CE"))
+                .andExpect(jsonPath("$[0].especialidade").value("Cardiologia"));
+    }
+
 }
