@@ -1,5 +1,7 @@
 package com.medscale;
 
+import java.util.List;
+
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -21,6 +23,10 @@ public class MedscaleController {
         return new StatusAplicacao("MedScale", true);
     }
 
-
+    @GetMapping("/medicos")
+    public List<Medico> listarMedicos() {
+        Medico medico = new Medico(1L, "Ana Souza", "012345-CE", "Cardiologia");
+        return List.of(medico);
+    }
 }
 

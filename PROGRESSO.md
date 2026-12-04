@@ -6,7 +6,8 @@
 - Aula 04 — Repositório local inicializado na branch `main`. Primeiro commit confirmado em `0a8c3f2`.
 - Aula 05 — Criado o DTO `StatusAplicacao` com um `record`. A rota `GET /status` foi testada no navegador e retornou JSON.
 - Aula 06 — Teste automatizado de `GET /status` com JUnit e MockMvc. Os dois testes do projeto passaram.
+- Aula 07 — Criada a classe `Medico` e a rota `GET /medicos` com um registro fictício. A resposta foi conferida no navegador e validada com MockMvc.
 
 ## Ponto de continuidade
 
-Próxima aula — Modelar a classe `Medico` em Java.
+Próxima aula — Modelar a classe `Hospital` em Java.
