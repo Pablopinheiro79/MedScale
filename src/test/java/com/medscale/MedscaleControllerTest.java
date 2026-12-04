@@ -33,4 +33,14 @@ class MedscaleControllerTest {
                 .andExpect(jsonPath("$[0].especialidade").value("Cardiologia"));
     }
 
+    @Test
+    void deveListarHospitais() throws Exception {
+        mockMvc.perform(get("/hospitais"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].id").value(1))
+                .andExpect(jsonPath("$[0].nome").value("Hospital Exemplo"))
+                .andExpect(jsonPath("$[0].endereco").value("Rua das Flores, 100"));
+    }
+
 }

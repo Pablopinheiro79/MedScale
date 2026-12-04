@@ -28,5 +28,11 @@ public class MedscaleController {
         Medico medico = new Medico(1L, "Ana Souza", "012345-CE", "Cardiologia");
         return List.of(medico);
     }
-}
 
+    @GetMapping("/hospitais")
+    public List<Hospital> listarHospitais() {
+        Hospital hospital = new Hospital(1L, "Hospital Exemplo", "Rua das Flores, 100");
+        return List.of(hospital);
+    }
+
+}
