@@ -8,7 +8,15 @@
 - Aula 06 — Teste automatizado de `GET /status` com JUnit e MockMvc. Os dois testes do projeto passaram.
 - Aula 07 — Criada a classe `Medico` e a rota `GET /medicos` com um registro fictício. A resposta foi conferida no navegador e validada com MockMvc.
 - Aula 08 — Criada a classe `Hospital` e a rota `GET /hospitais` com um registro fictício. A resposta foi conferida no navegador e validada com MockMvc.
+- Aula 09 — Criada a classe `Plantao`, que liga um médico a um hospital. A rota `GET /plantoes` foi testada no navegador e com MockMvc, incluindo um plantão que termina no dia seguinte. Os cinco testes passaram.
+
+## Publicação e verificação em 06/12/2026
+
+- O repositório foi publicado no GitHub. A branch `main` acompanha `origin/main`. O último commit de código conferido foi `013ce10`, da listagem de hospitais.
+- O link do repositório foi adicionado ao projeto no LinkedIn, conforme confirmado durante a publicação.
+- A API tem cinco rotas `GET`. `/` e `/sobre` devolvem texto. `/status`, `/medicos` e `/hospitais` devolvem JSON. As listagens usam registros fictícios criados no controlador.
+- Os relatórios locais do Maven registram quatro testes executados, sem falhas. Um carrega a aplicação Spring Boot e três usam MockMvc para verificar as respostas de `/status`, `/medicos` e `/hospitais`.
 
 ## Ponto de continuidade
 
-Próxima aula — Modelar um plantão ligando um médico a um hospital.
+Próxima aula — Calcular a duração de um plantão a partir do início e do término.

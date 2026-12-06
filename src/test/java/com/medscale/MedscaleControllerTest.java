@@ -43,4 +43,16 @@ class MedscaleControllerTest {
                 .andExpect(jsonPath("$[0].endereco").value("Rua das Flores, 100"));
     }
 
+    @Test
+    void deveListarPlantoes() throws Exception {
+        mockMvc.perform(get("/plantoes"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].id").value(1))
+                .andExpect(jsonPath("$[0].medico.nome").value("Ana Souza"))
+                .andExpect(jsonPath("$[0].hospital.nome").value("Hospital Exemplo"))
+                .andExpect(jsonPath("$[0].inicio").value("2026-12-06T19:00:00"))
+                .andExpect(jsonPath("$[0].termino").value("2026-12-07T07:00:00"));
+    }
+
 }
