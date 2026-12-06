@@ -10,9 +10,12 @@ import org.springframework.web.bind.annotation.RestController;
 public class MedscaleController {
 
     private final MedicoRepository medicoRepository;
+    private final HospitalRepository hospitalRepository;
 
-    public MedscaleController(MedicoRepository medicoRepository) {
+    public MedscaleController(MedicoRepository medicoRepository,
+            HospitalRepository hospitalRepository) {
         this.medicoRepository = medicoRepository;
+        this.hospitalRepository = hospitalRepository;
     }
 
     @GetMapping("/")
@@ -37,8 +40,7 @@ public class MedscaleController {
 
     @GetMapping("/hospitais")
     public List<Hospital> listarHospitais() {
-        Hospital hospital = new Hospital(1L, "Hospital Exemplo", "Rua das Flores, 100");
-        return List.of(hospital);
+        return hospitalRepository.findAll();
     }
 
     @GetMapping("/plantoes")

@@ -15,6 +15,7 @@
 - Aula 13 — Instalado o PostgreSQL no Windows. Criados o banco `medscale` e o usuário `medscale_app`. A conexão com esse usuário foi confirmada pelo `psql`.
 - Aula 14 — Adicionados Spring Data JPA, Hibernate e o driver JDBC do PostgreSQL. O Spring Boot abriu a conexão usando a senha fornecida por variável de ambiente. Os sete testes passaram.
 - Aula 15 — `Medico` foi mapeado como entidade JPA. A tabela `medicos` foi criada no PostgreSQL, e `GET /medicos` passou a consultá-la com `MedicoRepository.findAll()`. O teste da rota usa um repositório simulado. Os sete testes passaram.
+- Aula 16 — `Hospital` foi mapeado com JPA. A rota `GET /hospitais` passou a consultar o PostgreSQL com `HospitalRepository.findAll()`. A consulta foi confirmada no log, e os sete testes passaram.
 
 ## Publicação e verificação em 06/12/2026
 
@@ -25,5 +26,5 @@
 
 ## Ponto de continuidade
 
-Próxima aula — Mapear `Hospital` com JPA e consultar os hospitais no PostgreSQL.
+Próxima aula — Mapear `Plantao` com JPA e relacioná-lo a `Medico` e `Hospital` no PostgreSQL.
 

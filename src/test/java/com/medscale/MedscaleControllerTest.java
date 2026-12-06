@@ -3,12 +3,11 @@ package com.medscale;
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
+import static org.mockito.Mockito.when;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
-
-import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -20,6 +19,9 @@ class MedscaleControllerTest {
     private MockMvc mockMvc;
     @MockitoBean
     private MedicoRepository medicoRepository;
+
+    @MockitoBean
+    private HospitalRepository hospitalRepository;
 
     @Test
     void deveRetornarStatusDaAplicacao() throws Exception {
@@ -44,6 +46,8 @@ class MedscaleControllerTest {
 
     @Test
     void deveListarHospitais() throws Exception {
+        Hospital hospital = new Hospital(1L, "Hospital Exemplo", "Rua das Flores, 100");
+        when(hospitalRepository.findAll()).thenReturn(List.of(hospital));
         mockMvc.perform(get("/hospitais"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(1))
