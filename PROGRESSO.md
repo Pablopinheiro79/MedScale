@@ -9,6 +9,7 @@
 - Aula 07 — Criada a classe `Medico` e a rota `GET /medicos` com um registro fictício. A resposta foi conferida no navegador e validada com MockMvc.
 - Aula 08 — Criada a classe `Hospital` e a rota `GET /hospitais` com um registro fictício. A resposta foi conferida no navegador e validada com MockMvc.
 - Aula 09 — Criada a classe `Plantao`, que liga um médico a um hospital. A rota `GET /plantoes` foi testada no navegador e com MockMvc, incluindo um plantão que termina no dia seguinte. Os cinco testes passaram.
+- Aula 10 — Implementado o cálculo da duração do plantão em minutos com `Duration`. O teste com JUnit confirmou 750 minutos em um plantão que termina no dia seguinte. Os seis testes passaram.
 
 ## Publicação e verificação em 06/12/2026
 
@@ -19,4 +20,4 @@
 
 ## Ponto de continuidade
 
-Próxima aula — Calcular a duração de um plantão a partir do início e do término.
+Próxima aula — Validar que o término do plantão vem depois do início.

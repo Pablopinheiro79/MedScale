@@ -1,5 +1,6 @@
 package com.medscale;
 
+import java.time.Duration;
 import java.time.LocalDateTime;
 
 public class Plantao {
@@ -11,7 +12,7 @@ public class Plantao {
     private final LocalDateTime termino;
 
     public Plantao(long id, Medico medico, Hospital hospital,
-                   LocalDateTime inicio, LocalDateTime termino) {
+            LocalDateTime inicio, LocalDateTime termino) {
         this.id = id;
         this.medico = medico;
         this.hospital = hospital;
@@ -37,5 +38,9 @@ public class Plantao {
 
     public LocalDateTime getTermino() {
         return termino;
+    }
+
+    public long calcularDuracaoEmMinutos() {
+        return Duration.between(inicio, termino).toMinutes();
     }
 }
