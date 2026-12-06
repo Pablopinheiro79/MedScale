@@ -1,11 +1,20 @@
 package com.medscale;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
+@Entity
+@Table(name = "medicos")
 public class Medico {
 
-    private final long id;
-    private final String nome;
-    private final String crm;
-    private final String especialidade;
+    @Id
+    private long id;
+    private String nome;
+    private String crm;
+    private String especialidade;
+
+    protected Medico() {
+    }
 
     public Medico(long id, String nome, String crm, String especialidade) {
         this.id = id;
