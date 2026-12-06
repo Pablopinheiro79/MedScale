@@ -52,7 +52,8 @@ class MedscaleControllerTest {
                 .andExpect(jsonPath("$[0].medico.nome").value("Ana Souza"))
                 .andExpect(jsonPath("$[0].hospital.nome").value("Hospital Exemplo"))
                 .andExpect(jsonPath("$[0].inicio").value("2026-12-06T19:00:00"))
-                .andExpect(jsonPath("$[0].termino").value("2026-12-07T07:00:00"));
+                .andExpect(jsonPath("$[0].termino").value("2026-12-07T07:00:00"))
+                .andExpect(jsonPath("$[0].duracaoEmMinutos").value(720));
     }
 
 }

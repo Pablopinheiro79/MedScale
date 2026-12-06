@@ -37,7 +37,7 @@ public class MedscaleController {
     }
 
     @GetMapping("/plantoes")
-    public List<Plantao> listarPlantoes() {
+    public List<PlantaoResposta> listarPlantoes() {
         Medico medico = new Medico(1L, "Ana Souza", "012345-CE", "Cardiologia");
         Hospital hospital = new Hospital(1L, "Hospital Exemplo", "Rua das Flores, 100");
 
@@ -45,7 +45,7 @@ public class MedscaleController {
         LocalDateTime termino = LocalDateTime.of(2026, 12, 7, 7, 0);
 
         Plantao plantao = new Plantao(1L, medico, hospital, inicio, termino);
-        return List.of(plantao);
+        return List.of(PlantaoResposta.de(plantao));
     }
 
 }
