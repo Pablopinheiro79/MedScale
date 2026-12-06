@@ -12,6 +12,8 @@
 - Aula 10 — Implementado o cálculo da duração do plantão em minutos com `Duration`. O teste com JUnit confirmou 750 minutos em um plantão que termina no dia seguinte. Os seis testes passaram.
 - Aula 11 — O construtor de `Plantao` passou a exigir início e término e a rejeitar término igual ou anterior ao início. A validação foi testada com JUnit. Os sete testes passaram.
 - Aula 12 — Criado o DTO `PlantaoResposta` para incluir a duração em minutos em `GET /plantoes`. O campo foi conferido no navegador e com MockMvc. Os sete testes passaram.
+- Aula 13 — Instalado o PostgreSQL no Windows. Criados o banco `medscale` e o usuário `medscale_app`. A conexão com esse usuário foi confirmada pelo `psql`.
+- Aula 14 — Adicionados Spring Data JPA, Hibernate e o driver JDBC do PostgreSQL. O Spring Boot abriu a conexão usando a senha fornecida por variável de ambiente. Os sete testes passaram.
 
 ## Publicação e verificação em 06/12/2026
 
@@ -22,4 +24,5 @@
 
 ## Ponto de continuidade
 
-Próxima etapa — Versão 2.0. Verificar o ambiente para começar a usar PostgreSQL.
+Próxima aula — Mapear `Medico` como a primeira entidade JPA do MedScale.
+
