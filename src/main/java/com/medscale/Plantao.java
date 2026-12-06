@@ -13,6 +13,13 @@ public class Plantao {
 
     public Plantao(long id, Medico medico, Hospital hospital,
             LocalDateTime inicio, LocalDateTime termino) {
+        if (inicio == null || termino == null) {
+            throw new IllegalArgumentException("Informe o início e o término do plantão.");
+        }
+
+        if (!termino.isAfter(inicio)) {
+            throw new IllegalArgumentException("O término deve ser posterior ao início do plantão.");
+        }
         this.id = id;
         this.medico = medico;
         this.hospital = hospital;
