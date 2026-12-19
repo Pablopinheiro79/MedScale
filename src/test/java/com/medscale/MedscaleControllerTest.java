@@ -118,6 +118,48 @@ class MedscaleControllerTest {
                 .andExpect(jsonPath("$.nome").value("Ana Souza"))
                 .andExpect(jsonPath("$.crm").value("123456-CE"))
                 .andExpect(jsonPath("$.especialidade").value("Neurologia"));
+        verify(medicoRepository).save(medico);
+    }
+
+    @Test
+    void deveRetornar404AoAtualizarMedicoInexistente() throws Exception {
+        when(medicoRepository.findById(999L)).thenReturn(Optional.empty());
+
+        mockMvc.perform(put("/medicos/999").contentType("application/json").content("""
+                {"nome":"Ana Souza", "crm":"123456-CE", "especialidade":"Neurologia"}
+                """))
+                .andExpect(status().isNotFound());
+
+        verify(medicoRepository).findById(999L);
+        verify(medicoRepository, never()).save(any(Medico.class));
+    }
+
+    @Test
+    void deveRecusarAtualizacaoIncompleta() throws Exception {
+        Medico medico = new Medico(2L, "Ana Souza", "123456-CE", "Cardiologia");
+        when(medicoRepository.findById(2L)).thenReturn(Optional.of(medico));
+
+        for (String corpo : List.of("{}", """
+                {"nome":"Ana Souza", "crm":"123456-CE", "especialidade":"  "}
+                """)) {
+            mockMvc.perform(put("/medicos/2").contentType("application/json").content(corpo))
+                    .andExpect(status().isBadRequest());
+        }
+        verify(medicoRepository, never()).save(any(Medico.class));
+    }
+
+    @Test
+    void deveRecusarAtualizacaoComCrmDeOutroMedico() throws Exception {
+        Medico medico = new Medico(2L, "Ana Souza", "123456-CE", "Cardiologia");
+        when(medicoRepository.findById(2L)).thenReturn(Optional.of(medico));
+        when(medicoRepository.existsByCrmAndIdNot("012345-CE", 2L)).thenReturn(true);
+
+        mockMvc.perform(put("/medicos/2").contentType("application/json").content("""
+                {"nome":"Ana Souza", "crm":" 012345-ce ", "especialidade":"Neurologia"}
+                """))
+                .andExpect(status().isConflict());
+
+        verify(medicoRepository, never()).save(any(Medico.class));
     }
 
     @Test

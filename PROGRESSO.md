@@ -44,6 +44,6 @@
 
 **Aula 21** — Implementamos `PUT /medicos/{id}` com validação dos dados e consulta de CRM que exclui o próprio médico. Após o PUT, a consulta do ID 2 confirmou a mudança de Cardiologia para Neurologia, preservando o ID e o CRM.
 
-**Aula 22 em andamento** — O teste `deveAtualizarMedico` passou com MockMvc e Mockito. Ele verifica a resposta 200, os dados atualizados e a chamada a `save`.
+**Aula 22 concluída** — Os testes de `PUT /medicos/{id}` confirmaram a atualização com resposta 200 e uma chamada a `save`. Para médico inexistente (404), dados incompletos (400) e CRM de outro médico (409), o Mockito confirmou que `save` nunca foi chamado. Passaram os 14 testes de `MedscaleControllerTest` e os dois de `PlantaoTest`.
 
-**Retomar na etapa 5** — Escrever o teste de PUT para médico inexistente (404) e verificar que o repositório não chamou `save`. Depois, testar dados inválidos (400) e CRM duplicado (409).
+**Sugestão para a aula 23** — Implementar `GET /hospitais/{id}` e testar as respostas 200 e 404 com MockMvc.
