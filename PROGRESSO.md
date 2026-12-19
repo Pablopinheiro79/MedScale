@@ -26,5 +26,24 @@
 
 ## Ponto de continuidade
 
-Próxima aula — Mapear `Plantao` com JPA e relacioná-lo a `Medico` e `Hospital` no PostgreSQL.
+**Aula 17** — Mapeamos `Plantao` com JPA e dois relacionamentos `@ManyToOne`. A rota `GET /plantoes` usa `PlantaoRepository.findAll()` e mantém a duração em minutos. Os oito testes passaram com o esquema validado pelo Hibernate em PostgreSQL temporário. O teste da rota usa um repositório simulado.
 
+**Banco local** — A tabela `public.plantoes` foi criada com `plantoes.sql`. O comando `\d plantoes` confirmou a chave primária, as referências a `medicos(id)` e `hospitais(id)`, as cinco colunas obrigatórias e a restrição `CHECK (termino > inicio)`.
+
+**Aula 17 concluída** — Com a API conectada ao PostgreSQL local, `GET /plantoes` retornou `[]` no navegador, como esperado para a tabela vazia.
+
+**Aula 18** — Implementamos `POST /medicos` com `MedicoCadastro`, validação dos três campos obrigatórios e ID gerado pelo PostgreSQL. Os 11 testes passaram em banco temporário. Aplicamos `medicos-id.sql` duas vezes nesse banco e confirmamos que o ID seguinte ao 41 foi 42.
+
+**Aula 18 concluída no banco local** — O script `medicos-id.sql` retornou `DO`. Após o cadastro, `GET /medicos` mostrou Ana Souza com CRM `123456-CE` e ID 2. O registro anterior, com CRM `012345-CE` e ID 1, foi preservado.
+
+**Aula 19** — O cadastro consulta `existsByCrm` e responde com HTTP 409 para CRM repetido na mesma UF. O índice único de `medicos-crm.sql` protege contra gravações simultâneas. Os 13 testes passaram com PostgreSQL temporário.
+
+**Teste local da API concluído** — Após reiniciar a aplicação, o POST com CRM `123456-CE` retornou HTTP 409. Os dois registros permaneceram idênticos. Confirmamos no PostgreSQL local a presença do índice `ux_medicos_crm`.
+
+**Aula 20** — Implementamos `GET /medicos/{id}` com `@PathVariable`, `findById` e `ResponseEntity.of`. O MockMvc confirmou 200 com o médico encontrado e 404 para ID inexistente. Os 15 testes passaram com PostgreSQL temporário.
+
+**Aula 21** — Implementamos `PUT /medicos/{id}` com validação dos dados e consulta de CRM que exclui o próprio médico. Após o PUT, a consulta do ID 2 confirmou a mudança de Cardiologia para Neurologia, preservando o ID e o CRM.
+
+**Aula 22 em andamento** — O teste `deveAtualizarMedico` passou com MockMvc e Mockito. Ele verifica a resposta 200, os dados atualizados e a chamada a `save`.
+
+**Retomar na etapa 5** — Escrever o teste de PUT para médico inexistente (404) e verificar que o repositório não chamou `save`. Depois, testar dados inválidos (400) e CRM duplicado (409).

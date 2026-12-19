@@ -1,14 +1,23 @@
 package com.medscale;
 
+import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 import org.junit.jupiter.api.Test;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.argThat;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -23,12 +32,100 @@ class MedscaleControllerTest {
     @MockitoBean
     private HospitalRepository hospitalRepository;
 
+    @MockitoBean
+    private PlantaoRepository plantaoRepository;
+
     @Test
     void deveRetornarStatusDaAplicacao() throws Exception {
         mockMvc.perform(get("/status"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.aplicacao").value("MedScale"))
                 .andExpect(jsonPath("$.online").value(true));
+    }
+
+    @Test
+    void deveCadastrarMedico() throws Exception {
+        Medico salvo = new Medico(42L, "Ana Souza", "123456-CE", "Cardiologia");
+        when(medicoRepository.save(argThat((Medico m) -> m.getId() == 0
+                && salvo.getNome().equals(m.getNome()) && salvo.getCrm().equals(m.getCrm())
+                && salvo.getEspecialidade().equals(m.getEspecialidade())))).thenReturn(salvo);
+        mockMvc.perform(post("/medicos").contentType("application/json").content("""
+                {"nome":" Ana Souza ", "crm":"123456-CE", "especialidade":"Cardiologia"}
+                """))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.id").value(42))
+                .andExpect(jsonPath("$.nome").value("Ana Souza"));
+    }
+
+    @Test
+    void deveRecusarCrmJaCadastrado() throws Exception {
+        when(medicoRepository.existsByCrm("123456-CE")).thenReturn(true);
+        mockMvc.perform(post("/medicos").contentType("application/json").content("""
+                {"nome":"Maria", "crm":" 123456-ce ", "especialidade":"Pediatria"}
+                """))
+                .andExpect(status().isConflict());
+        verify(medicoRepository, never()).save(any(Medico.class));
+    }
+
+    @Test
+    void deveRecusarCadastroIncompleto() throws Exception {
+        for (String corpo : List.of("{}", """
+                {"nome":"Ana Souza", "crm":"  ", "especialidade":"Cardiologia"}
+                """)) {
+            mockMvc.perform(post("/medicos").contentType("application/json").content(corpo))
+                    .andExpect(status().isBadRequest());
+        }
+        verifyNoInteractions(medicoRepository);
+    }
+
+    @Test
+    void deveBuscarMedicoPorId() throws Exception {
+        Medico medico = new Medico(2L, "Ana Souza", "123456-CE", "Cardiologia");
+        when(medicoRepository.findById(2L)).thenReturn(Optional.of(medico));
+
+        mockMvc.perform(get("/medicos/2"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(2))
+                .andExpect(jsonPath("$.nome").value("Ana Souza"))
+                .andExpect(jsonPath("$.crm").value("123456-CE"))
+                .andExpect(jsonPath("$.especialidade").value("Cardiologia"));
+    }
+
+    @Test
+    void deveAtualizarMedico() throws Exception {
+
+        Medico medico = new Medico(
+                2L, "Ana Souza", "123456-CE", "Cardiologia");
+
+        when(medicoRepository.findById(2L))
+                .thenReturn(Optional.of(medico));
+
+        when(medicoRepository.existsByCrmAndIdNot("123456-CE", 2L))
+                .thenReturn(false);
+
+        when(medicoRepository.save(medico))
+                .thenReturn(medico);
+        mockMvc.perform(put("/medicos/2")
+                .contentType("application/json")
+                .content("""
+                {
+                    "nome": "Ana Souza",
+                    "crm": "123456-CE",
+                    "especialidade": "Neurologia"
+                }
+                """)).andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(2))
+                .andExpect(jsonPath("$.nome").value("Ana Souza"))
+                .andExpect(jsonPath("$.crm").value("123456-CE"))
+                .andExpect(jsonPath("$.especialidade").value("Neurologia"));
+    }
+
+    @Test
+    void deveRetornar404ParaMedicoInexistente() throws Exception {
+        when(medicoRepository.findById(999L)).thenReturn(Optional.empty());
+        mockMvc.perform(get("/medicos/999"))
+                .andExpect(status().isNotFound());
+        verify(medicoRepository).findById(999L);
     }
 
     @Test
@@ -57,7 +154,24 @@ class MedscaleControllerTest {
     }
 
     @Test
+    void deveRetornarListaVaziaSemPlantoes() throws Exception {
+        when(plantaoRepository.findAll()).thenReturn(List.of());
+        mockMvc.perform(get("/plantoes"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(0));
+    }
+
+    @Test
     void deveListarPlantoes() throws Exception {
+        Medico medico = new Medico(1L, "Ana Souza", "012345-CE", "Cardiologia");
+        Hospital hospital = new Hospital(1L, "Hospital Exemplo", "Rua das Flores, 100");
+
+        LocalDateTime inicio = LocalDateTime.of(2026, 12, 6, 19, 0);
+        LocalDateTime termino = LocalDateTime.of(2026, 12, 7, 7, 0);
+
+        Plantao plantao = new Plantao(1L, medico, hospital, inicio, termino);
+        when(plantaoRepository.findAll()).thenReturn(List.of(plantao));
+
         mockMvc.perform(get("/plantoes"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(1))

@@ -3,13 +3,32 @@ package com.medscale;
 import java.time.Duration;
 import java.time.LocalDateTime;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "plantoes")
 public class Plantao {
 
-    private final long id;
-    private final Medico medico;
-    private final Hospital hospital;
-    private final LocalDateTime inicio;
-    private final LocalDateTime termino;
+    @Id
+    private long id;
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "medico_id")
+    private Medico medico;
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "hospital_id")
+    private Hospital hospital;
+    @Column(nullable = false)
+    private LocalDateTime inicio;
+    @Column(nullable = false)
+    private LocalDateTime termino;
+
+    protected Plantao() {
+    }
 
     public Plantao(long id, Medico medico, Hospital hospital,
             LocalDateTime inicio, LocalDateTime termino) {
