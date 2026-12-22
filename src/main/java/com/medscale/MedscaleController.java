@@ -115,6 +115,11 @@ public class MedscaleController {
         return hospitalRepository.findAll();
     }
 
+    @GetMapping("/hospitais/{id}")
+    public ResponseEntity<Hospital> buscarHospitalPorId(@PathVariable Long id) {
+        return ResponseEntity.of(hospitalRepository.findById(id));
+    }
+
     @GetMapping("/plantoes")
     public List<PlantaoResposta> listarPlantoes() {
         return plantaoRepository.findAll().stream()

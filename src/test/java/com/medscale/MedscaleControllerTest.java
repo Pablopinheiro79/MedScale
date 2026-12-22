@@ -196,6 +196,31 @@ class MedscaleControllerTest {
     }
 
     @Test
+    void deveBuscarHospitalPorId() throws Exception {
+        Hospital hospital = new Hospital(
+                1L, "Hospital Exemplo", "Rua das Flores, 100");
+
+        when(hospitalRepository.findById(1L))
+                .thenReturn(Optional.of(hospital));
+        mockMvc.perform(get("/hospitais/1"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(1))
+                .andExpect(jsonPath("$.nome").value("Hospital Exemplo"))
+                .andExpect(jsonPath("$.endereco").value("Rua das Flores, 100"));
+    }
+
+    @Test
+    void deveRetornar404ParaHospitalInexistente() throws Exception {
+        when(hospitalRepository.findById(999L))
+                .thenReturn(Optional.empty());
+
+        mockMvc.perform(get("/hospitais/999"))
+                .andExpect(status().isNotFound());
+
+        verify(hospitalRepository).findById(999L);
+    }
+
+    @Test
     void deveRetornarListaVaziaSemPlantoes() throws Exception {
         when(plantaoRepository.findAll()).thenReturn(List.of());
         mockMvc.perform(get("/plantoes"))
