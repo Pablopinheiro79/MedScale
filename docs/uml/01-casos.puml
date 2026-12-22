@@ -1,0 +1,49 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #163351
+skinparam ArrowColor #38627A
+skinparam ArrowFontColor #163351
+skinparam TitleFontColor #133657
+skinparam TitleFontSize 21
+skinparam classBackgroundColor #E6F6F4
+skinparam classBorderColor #14766D
+skinparam usecaseBackgroundColor #E6F6F4
+skinparam usecaseBorderColor #14766D
+skinparam activityBackgroundColor #E6F6F4
+skinparam activityBorderColor #14766D
+skinparam stateBackgroundColor #E6F6F4
+skinparam stateBorderColor #14766D
+skinparam componentBackgroundColor #E6F6F4
+skinparam componentBorderColor #14766D
+skinparam roundcorner 10
+skinparam padding 6
+title 01   Casos de uso
+caption MedScale  /  PROPOSTA  ·  Aula 23
+!pragma layout smetana
+left to right direction
+actor "Médico" as M
+actor "Gestor do hospital" as G
+rectangle "MedScale" {
+ usecase "Configurar valores\npor hospital" as T
+ usecase "Registrar plantão próprio" as R
+ usecase "Ajustar valor pessoal" as A
+ usecase "Consultar ganhos e\nregistrar recebimentos" as F
+ usecase "Confirmar plantão\nda escala" as C
+ usecase "Consultar escala vinculada" as E
+ usecase "Convidar médico" as I
+ usecase "Organizar escala" as O
+ usecase "Validar plantão realizado" as V
+}
+M -- T
+M -- R
+M -- A
+M -- F
+M -- C
+M -- E
+E -- G
+I -- G
+O -- G
+V -- G
+@enduml

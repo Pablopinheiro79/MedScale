@@ -1,0 +1,45 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #163351
+skinparam ArrowColor #38627A
+skinparam ArrowFontColor #163351
+skinparam TitleFontColor #133657
+skinparam TitleFontSize 21
+skinparam classBackgroundColor #E6F6F4
+skinparam classBorderColor #14766D
+skinparam usecaseBackgroundColor #E6F6F4
+skinparam usecaseBorderColor #14766D
+skinparam activityBackgroundColor #E6F6F4
+skinparam activityBorderColor #14766D
+skinparam stateBackgroundColor #E6F6F4
+skinparam stateBorderColor #14766D
+skinparam componentBackgroundColor #E6F6F4
+skinparam componentBorderColor #14766D
+skinparam roundcorner 10
+skinparam padding 6
+title 03   Sequência • Busca de hospital
+caption MedScale  /  ATUAL  ·  Aula 23
+actor Cliente
+participant "MedscaleController" as C
+participant "HospitalRepository" as R
+database PostgreSQL as D
+Cliente -> C : GET /hospitais/{id}
+activate C
+C -> R : findById(id)
+R -> D : Consultar por chave primária
+D --> R : Uma linha ou nenhuma
+R --> C : Optional<Hospital>
+C -> C : ResponseEntity.of(resultado)
+alt Hospital encontrado
+ C --> Cliente : 200 OK + JSON do hospital
+else Hospital inexistente
+ C --> Cliente : 404 Not Found sem corpo
+end
+deactivate C
+note over R,D
+No teste com Mockito, o repositório é simulado.
+O PostgreSQL só participa na execução real.
+end note
+@enduml

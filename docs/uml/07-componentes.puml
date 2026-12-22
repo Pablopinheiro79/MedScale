@@ -1,0 +1,45 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #163351
+skinparam ArrowColor #38627A
+skinparam ArrowFontColor #163351
+skinparam TitleFontColor #133657
+skinparam TitleFontSize 21
+skinparam classBackgroundColor #E6F6F4
+skinparam classBorderColor #14766D
+skinparam usecaseBackgroundColor #E6F6F4
+skinparam usecaseBorderColor #14766D
+skinparam activityBackgroundColor #E6F6F4
+skinparam activityBorderColor #14766D
+skinparam stateBackgroundColor #E6F6F4
+skinparam stateBorderColor #14766D
+skinparam componentBackgroundColor #E6F6F4
+skinparam componentBorderColor #14766D
+skinparam roundcorner 10
+skinparam padding 6
+title 07   Componentes • Organização da aplicação
+caption MedScale  /  PROPOSTA  ·  Aula 23
+!pragma layout smetana
+[Portal do médico] as M
+[Portal do hospital] as H
+package "API Spring Boot" {
+ [Autenticação e autorização] as A
+ [Controladores REST] as C
+ [Agenda e vínculos] as S
+ [Financeiro pessoal] as F
+ [Cálculo de remuneração] as R
+ [Repositórios JPA] as J
+}
+database "PostgreSQL" as D
+M --> A
+H --> A
+A --> C
+C --> S
+C --> F : somente titular
+F --> R
+S --> J
+F --> J
+J --> D
+@enduml

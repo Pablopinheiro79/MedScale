@@ -1,0 +1,65 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #163351
+skinparam ArrowColor #38627A
+skinparam ArrowFontColor #163351
+skinparam TitleFontColor #133657
+skinparam TitleFontSize 21
+skinparam classBackgroundColor #E6F6F4
+skinparam classBorderColor #14766D
+skinparam usecaseBackgroundColor #E6F6F4
+skinparam usecaseBorderColor #14766D
+skinparam activityBackgroundColor #E6F6F4
+skinparam activityBorderColor #14766D
+skinparam stateBackgroundColor #E6F6F4
+skinparam stateBorderColor #14766D
+skinparam componentBackgroundColor #E6F6F4
+skinparam componentBorderColor #14766D
+skinparam roundcorner 10
+skinparam padding 6
+title 04   Classes • Escala e remuneração
+caption MedScale  /  PROPOSTA  ·  Aula 23
+!pragma layout smetana
+hide empty members
+class Medico
+class Hospital
+class Vinculo {
+ situacao : SituacaoVinculo
+}
+class Plantao {
+ inicio : LocalDateTime
+ termino : LocalDateTime
+ origem : Origem
+ estado : EstadoPlantao
+ calcularDuracaoEmMinutos() : long
+}
+class RegraRemuneracao {
+ vigenciaInicio : LocalDate
+ vigenciaFim : LocalDate [0..1]
+ tipoDia : TipoDia
+ turno : Turno
+ duracaoMin : int [0..1]
+ modalidade : HORA ou FIXO
+ valor : BigDecimal
+}
+class RegistroFinanceiro <<privado>> {
+ valorSugerido : BigDecimal [0..1]
+ valorAcordado : BigDecimal
+ calcularSaldo() : BigDecimal
+}
+class Recebimento {
+ data : LocalDate
+ valor : BigDecimal
+}
+Vinculo "0..*" -- "1" Medico
+Vinculo "0..*" -- "1" Hospital
+Medico "1" -- "0..*" Plantao
+Hospital "1" -- "0..*" Plantao
+Medico "1" -- "0..*" RegraRemuneracao
+Hospital "1" -- "0..*" RegraRemuneracao
+Plantao "1" *-- "0..1" RegistroFinanceiro
+RegistroFinanceiro "0..*" --> "0..1" RegraRemuneracao : referência
+RegistroFinanceiro "1" *-- "0..*" Recebimento
+@enduml

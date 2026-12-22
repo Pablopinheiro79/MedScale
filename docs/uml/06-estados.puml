@@ -1,0 +1,37 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #163351
+skinparam ArrowColor #38627A
+skinparam ArrowFontColor #163351
+skinparam TitleFontColor #133657
+skinparam TitleFontSize 21
+skinparam classBackgroundColor #E6F6F4
+skinparam classBorderColor #14766D
+skinparam usecaseBackgroundColor #E6F6F4
+skinparam usecaseBorderColor #14766D
+skinparam activityBackgroundColor #E6F6F4
+skinparam activityBorderColor #14766D
+skinparam stateBackgroundColor #E6F6F4
+skinparam stateBorderColor #14766D
+skinparam componentBackgroundColor #E6F6F4
+skinparam componentBorderColor #14766D
+skinparam roundcorner 10
+skinparam padding 6
+title 06   Estados • Ciclo do plantão
+caption MedScale  /  PROPOSTA  ·  Aula 23
+!pragma layout smetana
+[*] --> Convidado : hospital oferece vaga
+Convidado --> Recusado : médico recusa
+Convidado --> Agendado : médico aceita
+[*] --> Agendado : médico agenda por conta própria
+[*] --> Realizado : médico registra trabalho passado
+Agendado --> Cancelado : cancelar
+Agendado --> Realizado : informar realização
+Realizado --> Validado : gestor confirma [vinculado]
+Realizado --> [*] : [pessoal]
+Validado --> [*]
+Cancelado --> [*]
+Recusado --> [*]
+@enduml

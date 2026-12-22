@@ -46,4 +46,12 @@
 
 **Aula 22 concluída** — Os testes de `PUT /medicos/{id}` confirmaram a atualização com resposta 200 e uma chamada a `save`. Para médico inexistente (404), dados incompletos (400) e CRM de outro médico (409), o Mockito confirmou que `save` nunca foi chamado. Passaram os 14 testes de `MedscaleControllerTest` e os dois de `PlantaoTest`.
 
-**Sugestão para a aula 23** — Implementar `GET /hospitais/{id}` e testar as respostas 200 e 404 com MockMvc.
+**Aula 23 concluída** — Implementamos `GET /hospitais/{id}` com `@PathVariable`, `findById` e `ResponseEntity.of`. O MockMvc confirmou as respostas 200 para hospital encontrado e 404 para hospital inexistente. Passaram os 18 testes de controlador e plantões.
+
+**Validação com PostgreSQL local** — Na porta 8080, `GET /hospitais/1` retornou 200 com os mesmos dados da listagem. A consulta a `GET /hospitais/999` retornou 404 sem corpo.
+
+**Modelagem UML** — Criamos [sete diagramas e um guia de leitura](docs/uml/README.md) sobre casos de uso, classes atuais e propostas, sequência, atividades, estados e componentes.
+
+**Visão do produto** — Planejamos integrar médicos e hospitais e permitir que o médico registre plantões por conta própria. As tarifas poderão variar por médico, hospital, duração, turno e tipo de dia, incluindo fins de semana e feriados. O médico poderá ajustar o valor de cada plantão e acompanhar os recebimentos. Reajustes na tabela preservarão os valores já acordados.
+
+**Próxima funcionalidade** — Implementar `POST /hospitais` para cadastrar hospitais pela API.

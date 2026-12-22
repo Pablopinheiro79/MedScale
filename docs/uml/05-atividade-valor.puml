@@ -1,0 +1,46 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #163351
+skinparam ArrowColor #38627A
+skinparam ArrowFontColor #163351
+skinparam TitleFontColor #133657
+skinparam TitleFontSize 21
+skinparam classBackgroundColor #E6F6F4
+skinparam classBorderColor #14766D
+skinparam usecaseBackgroundColor #E6F6F4
+skinparam usecaseBorderColor #14766D
+skinparam activityBackgroundColor #E6F6F4
+skinparam activityBorderColor #14766D
+skinparam stateBackgroundColor #E6F6F4
+skinparam stateBorderColor #14766D
+skinparam componentBackgroundColor #E6F6F4
+skinparam componentBorderColor #14766D
+skinparam roundcorner 10
+skinparam padding 6
+title 05   Atividade • Valor de um plantão
+caption MedScale  /  PROPOSTA  ·  Aula 23
+start
+:Informar hospital, início e término;
+while (Término posterior ao início?) is (não)
+ :Corrigir horários;
+endwhile (sim)
+:Calcular minutos e identificar dias e turnos;
+:Filtrar regras do médico e hospital por
+vigência, duração, turno e tipo de dia;
+if (Há uma regra inequívoca para todo o período?) then (sim)
+ if (Cobrança por hora?) then (sim)
+  :Sugerir tarifa × minutos ÷ 60;
+ else (fixo)
+  :Sugerir valor integral do plantão;
+ endif
+ :Médico aceita ou edita a sugestão;
+else (não)
+ :Mostrar opções disponíveis e pedir
+ao médico que informe o valor;
+endif
+:Confirmar valor acordado;
+:Salvar o valor no registro privado do plantão;
+stop
+@enduml
