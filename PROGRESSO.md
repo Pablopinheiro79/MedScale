@@ -54,4 +54,10 @@
 
 **Visão do produto** — Planejamos integrar médicos e hospitais e permitir que o médico registre plantões por conta própria. As tarifas poderão variar por médico, hospital, duração, turno e tipo de dia, incluindo fins de semana e feriados. O médico poderá ajustar o valor de cada plantão e acompanhar os recebimentos. Reajustes na tabela preservarão os valores já acordados.
 
-**Próxima funcionalidade** — Implementar `POST /hospitais` para cadastrar hospitais pela API.
+**Aula 25 concluída** — Implementamos `POST /hospitais` com o DTO `HospitalCadastro`, validação de nome e endereço e remoção de espaços extras com `strip()`. Configuramos `GenerationType.IDENTITY` em `Hospital` e aplicamos o script `hospitais-id.sql` para que o PostgreSQL gere os IDs automaticamente, preservando os registros existentes.
+
+**Testes automatizados** — O MockMvc confirmou HTTP 201 para cadastro válido e HTTP 400 para endereço em branco. O Mockito confirmou que o controlador não chamou o repositório no caso inválido. Passaram os 18 testes de `MedscaleControllerTest` e os dois de `PlantaoTest`, totalizando 20 testes.
+
+**Validação com PostgreSQL local** — Cadastramos o Hospital São Lucas com ID 2 e o consultamos em `GET /hospitais/2`. Após a tentativa de cadastrar o Hospital Esperança com endereço em branco, `GET /hospitais` continuou listando apenas os registros com IDs 1 e 2.
+
+**Próxima funcionalidade** — Implementar `PUT /hospitais/{id}` para atualizar os dados dos hospitais.

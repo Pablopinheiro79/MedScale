@@ -120,6 +120,21 @@ public class MedscaleController {
         return ResponseEntity.of(hospitalRepository.findById(id));
     }
 
+    @PostMapping("/hospitais")
+    public ResponseEntity<Hospital> cadastrarHospital(@RequestBody HospitalCadastro cadastro) {
+        if (!cadastro.completo()) {
+            return ResponseEntity.badRequest().build();
+        }
+        Hospital hospital = new Hospital(
+                cadastro.nome().strip(),
+                cadastro.endereco().strip()
+        );
+
+        Hospital hospitalSalvo = hospitalRepository.save(hospital);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(hospitalSalvo);
+    }
+
     @GetMapping("/plantoes")
     public List<PlantaoResposta> listarPlantoes() {
         return plantaoRepository.findAll().stream()

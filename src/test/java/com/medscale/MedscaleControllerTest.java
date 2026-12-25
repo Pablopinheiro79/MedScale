@@ -221,6 +221,35 @@ class MedscaleControllerTest {
     }
 
     @Test
+    void deveCadastrarHospital() throws Exception {
+        Hospital salvo = new Hospital(42L, "Hospital São Lucas", "Rua das Flores, 100");
+        when(hospitalRepository.save(argThat((Hospital h) -> h.getId() == 0
+                && salvo.getNome().equals(h.getNome())
+                && salvo.getEndereco().equals(h.getEndereco()))))
+                .thenReturn(salvo);
+        mockMvc.perform(post("/hospitais")
+                .contentType("application/json")
+                .content("""
+                {"nome":" Hospital São Lucas ", "endereco":" Rua das Flores, 100 "}
+                """))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.id").value(42))
+                .andExpect(jsonPath("$.nome").value("Hospital São Lucas"))
+                .andExpect(jsonPath("$.endereco").value("Rua das Flores, 100"));
+    }
+
+    @Test
+    void deveRejeitarHospitalComDadosIncompletos() throws Exception {
+        mockMvc.perform(post("/hospitais")
+                .contentType("application/json")
+                .content("""
+                {"nome":"Hospital São Lucas", "endereco":"   "}
+                """))
+                .andExpect(status().isBadRequest());
+        verifyNoInteractions(hospitalRepository);
+    }
+
+    @Test
     void deveRetornarListaVaziaSemPlantoes() throws Exception {
         when(plantaoRepository.findAll()).thenReturn(List.of());
         mockMvc.perform(get("/plantoes"))

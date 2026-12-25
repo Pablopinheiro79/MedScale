@@ -1,6 +1,8 @@
 package com.medscale;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
@@ -9,6 +11,7 @@ import jakarta.persistence.Table;
 public class Hospital {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
     private String nome;
     private String endereco;
@@ -17,7 +20,11 @@ public class Hospital {
     }
 
     public Hospital(long id, String nome, String endereco) {
+        this(nome, endereco);
         this.id = id;
+    }
+
+    public Hospital(String nome, String endereco) {
         this.nome = nome;
         this.endereco = endereco;
     }
